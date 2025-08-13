@@ -1,0 +1,87 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# dotenv files
+.env
+.env.*
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Wheels and eggs
+*.egg-info/
+*.egg
+*.whl
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# Pytest
+.pytest_cache/
+.cache/
+
+# mypy, pylint, etc
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# VSCode & IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+desktop.ini
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local logs and dumps
+*.log
+*.pot
+*.mo
+
+# Backup files
+*~
+*.bak
+*.swp
+*.tmp
+
+# FMOD and other shared libraries
+*.dll
+*.so
+*.dylib
+
+# Optional: test audio assets (don’t version big binaries)
+*.wav
+*.ogg
+*.mp3
+*.opus
+*.flac

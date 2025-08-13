@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=70", "wheel", "cffi>=1.16", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fmod4py"
+description = "Python CFFI bindings for FMOD Core (ABI mode)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Katalina Tudela" }]
+keywords = ["audio", "fmod", "cffi", "bindings"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+dynamic = ["version"]
+
+# --- Runtime dependencies needed by end users of your library ---
+dependencies = [
+  "cffi>=1.17.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/ParadoxiKat/fmod4py"
+Issues = "https://github.com/ParadoxiKat/fmod4py/issues"
+
+# --- Dev/test extras: install with `pip install -e .[test]` ---
+[project.optional-dependencies]
+test = [
+  "pytest>=8.4",
+  "pytest-cov>=6.2",
+  "pytest-mock>=3.14",
+  "pytest-xdist>=3.8",
+]
+
+
+# (Optional future extras)
+# docs = ["mkdocs", "mkdocs-material"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "no-local-version"
+
+# Ship your typing marker and (if you want) cdef headers
+[tool.setuptools.package-data]
+"fmod4py" = ["py.typed"]
+"fmod4py.cdef" = ["*.h", "*.cdef.h"]
+
+# You can keep pytest config here instead of a pytest.ini if you prefer:
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+  "fmod: requires FMOD runtime present (skipped if not found)",
+]
